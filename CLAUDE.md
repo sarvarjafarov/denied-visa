@@ -6,7 +6,7 @@ You are working on **DENIED**, a daily visa-interview parody game for Reddit, bu
 Submissions close **Dec 8, 2026, 6:00 pm PST** (Dec 9, 06:00 in Baku / UTC+4). Prefer small, safe fixes over big rewrites. A working, polished game beats more features.
 
 ## Never do these
-- **Never run `npm run launch` or `devvit publish`.** The hackathon rules say keep the app private: upload and playtest only.
+- **Don't run `npm run launch` or `devvit publish` again unless the user asks.** v0.0.4 was submitted for public review on Dec 8, 2026 at the user's request (the official rules neither require nor forbid publishing). Withdraw a pending request with `npx devvit publish --withdraw`.
 - Never use Devvit Blocks / `@devvit/public-api`. This is Devvit Web only (`@devvit/web/client`, `@devvit/web/server`).
 - Never use `window.alert`, `window.location` or inline `<script>` in HTML (see AGENTS.md).
 - Don't add jokes about nationality, ethnicity, religion, or real immigration policy/politics. The joke is always the bureaucracy, the officer, or the absurd answer. Don't name real people. Avoid brand names.

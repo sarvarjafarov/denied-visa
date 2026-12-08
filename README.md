@@ -2,6 +2,17 @@
 
 **DENIED** is a daily game for Reddit, built on Devvit Web. Every day a new grumpy officer is on duty at Window 3 of the U.S. Embassy. You get **5 interview questions** and **one official attempt**. Keep your suspicion low and you might get **APPROVED**. Most people get **DENIED**, for a very specific and very stupid reason.
 
+> Play it: [r/DeniedVisaGame](https://www.reddit.com/r/DeniedVisaGame/) · Source: [github.com/sarvarjafarov/denied-visa](https://github.com/sarvarjafarov/denied-visa)
+
+## For moderators
+
+- **Install and forget.** Installing posts today's interview right away. After that, a new interview is posted every day at 00:01 UTC. No setup is needed.
+- **Manual post:** the subreddit menu has **"DENIED: post today's interview"** (mods only). It creates at most one post per day.
+- **What the app writes:** today's interview post and user flair such as `🛂 Denied ×7 · 🔥3`. Flair needs the app to have flair permissions in your subreddit; if it can't set flair, the game still works.
+- **Comments:** "Post my letter" and "Propose a reason" post a comment **as the player**, only when they tap it. If that isn't allowed, the comment is posted by the app instead.
+- **Data:** the app stores only game data (scores, streaks, stamps, passport photo choices) per Reddit username, in Devvit Redis. It has no external services or tracking.
+- **Safe for any community:** the comedy is about bureaucracy, never about nationality, religion or real immigration policy. The game is a parody, not legal advice.
+
 ## How to play
 
 1. Open today's interview post, tap **Start the interview** and pick one of 8 visa types.
