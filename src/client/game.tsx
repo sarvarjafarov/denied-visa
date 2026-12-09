@@ -1615,7 +1615,7 @@ const Result = ({
                 ✍️ Write tomorrow's rejection reason
               </label>
               <p className="text-[12.5px] text-[var(--label)] -mt-1">
-                Posted as a comment. The top-voted one is pinned on tomorrow's
+                Posted as a comment from your account. The top-voted one is pinned on tomorrow's
                 interview.
               </p>
               <input
@@ -1631,7 +1631,7 @@ const Result = ({
                 disabled={proposing || proposal.trim().length < 8}
                 onClick={() => void propose()}
               >
-                File proposal
+                💬 Comment my proposal
               </button>
             </section>
           )}
