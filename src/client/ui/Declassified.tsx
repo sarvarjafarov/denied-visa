@@ -75,11 +75,11 @@ export const Declassified = ({
           <div className="doc-title text-[17px] mt-1">
             {c.officer.name}'s private notes
           </div>
-          <div className="text-[11px] text-[var(--label)]">
+          <div className="text-[12px] text-[var(--label)]">
             Released under the Freedom of Gossip Act
           </div>
         </div>
-        <div className="mono text-[11px] font-bold text-right shrink-0">
+        <div className="mono text-[12px] font-bold text-right shrink-0">
           {open.size}/{lines.length}
           <br />
           revealed
@@ -94,7 +94,7 @@ export const Declassified = ({
         {lines.map((l, i) => (
           <li key={i} className="text-[13.5px] leading-snug">
             <div className="flex gap-2">
-              <span className="mono font-bold text-[11.5px] w-[44px] shrink-0 pt-0.5">
+              <span className="mono font-bold text-[12px] w-[44px] shrink-0 pt-0.5">
                 {l.label}
               </span>
               <div className="min-w-0 flex-1">

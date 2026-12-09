@@ -74,7 +74,7 @@ export const VisaFoil = ({
   return (
     <div className="foil w-full max-w-[380px] px-3 pt-2.5 pb-2">
       <div className="flex items-baseline justify-between">
-        <span className="usa text-[11px]">UNITED STATES OF AMERICA</span>
+        <span className="usa text-[12px]">UNITED STATES OF AMERICA</span>
         <span className="visa-word text-[20px] leading-none">VISA</span>
       </div>
       <div className="flex gap-2.5 mt-1.5">
@@ -83,7 +83,7 @@ export const VisaFoil = ({
         </div>
         <div className="grid grid-cols-2 gap-x-2.5 gap-y-1 flex-1 min-w-0">
           <div>
-            <div className="label">Issuing post</div>
+            <div className="label">Issued at</div>
             <div className="value text-[12px]">WINDOW 3</div>
           </div>
           <div>
@@ -91,24 +91,24 @@ export const VisaFoil = ({
             <div className="value text-[12px]">{controlNo(c.day)}</div>
           </div>
           <div className="col-span-2 min-w-0">
-            <div className="label">Surname, given name</div>
+            <div className="label">Name</div>
             <div className="value text-[13px] truncate">
               {name.toUpperCase()}
             </div>
           </div>
           <div>
-            <div className="label">Visa type / class</div>
+            <div className="label">Class</div>
             <div className="value text-[12px]">
               R {c.visa.code.replace('/', '')}
             </div>
           </div>
           <div>
-            <div className="label">Issue date</div>
+            <div className="label">Date</div>
             <div className="value text-[12px]">{visaDate(c.day)}</div>
           </div>
         </div>
       </div>
-      <div className="mt-1.5">
+      <div className="annot mt-1.5">
         <div className="label">Annotation</div>
         <div className="value text-[12px] leading-snug line-clamp-2 pr-[118px]">
           {annotation}
@@ -152,12 +152,12 @@ export const Letterhead = ({ title, sub }: { title: string; sub?: string }) => (
       ★
     </div>
     <div className="org">
-      <div className="text-[10px] tracking-[0.14em] uppercase font-bold">
+      <div className="text-[12px] tracking-[0.14em] uppercase font-bold">
         Consular Section · Window 3
       </div>
       <div className="doc-title text-[19px] leading-tight">{title}</div>
       {sub && (
-        <div className="text-[10px] tracking-wider uppercase text-[var(--label)]">
+        <div className="text-[12px] tracking-wider uppercase text-[var(--label)]">
           {sub}
         </div>
       )}

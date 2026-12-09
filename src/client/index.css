@@ -533,7 +533,7 @@ button:focus-visible {
 .steps {
   display: flex;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 700;
@@ -594,7 +594,7 @@ button:focus-visible {
 
 .label {
   font-family: var(--sans);
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--label);
@@ -674,7 +674,7 @@ button:focus-visible {
 }
 .mrz {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   color: #2a3246;
   white-space: nowrap;
@@ -687,7 +687,7 @@ button:focus-visible {
   background: var(--gov-blue);
   color: #fff;
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -906,7 +906,7 @@ button:focus-visible {
   color: #9c7f33;
 }
 .intent {
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -969,7 +969,7 @@ button:focus-visible {
   font-family: var(--mono);
 }
 .live-counter span {
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   opacity: 0.8;
@@ -1063,7 +1063,7 @@ button:focus-visible {
   text-align: center;
   font-family: var(--serif);
   font-weight: 900;
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.15;
   letter-spacing: 0.08em;
   color: #5a4300;
@@ -1134,7 +1134,7 @@ button:focus-visible {
 .classified-tag {
   display: inline-block;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1264,7 +1264,7 @@ button:focus-visible {
   top: 4px;
   right: 6px;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   color: var(--label);
 }
 .flash {
@@ -1311,7 +1311,60 @@ button:focus-visible {
   left: 0;
   right: 0;
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 12px;
   text-align: center;
   background: rgba(255, 255, 255, 0.8);
+}
+
+/* Inline feed card: never scroll inside the post. */
+html:has(body.splash-page),
+body.splash-page {
+  height: 100%;
+  overflow: hidden;
+}
+.splash-desk {
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+  justify-content: safe center;
+}
+
+.splash-desk > * {
+  flex-shrink: 0;
+}
+.foil .label {
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+}
+.live-counter span {
+  display: block;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+@media (max-width: 360px) {
+  .foil .usa {
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Short inline posts (tall = 512px): drop the decorative foil details. */
+@media (max-height: 640px) {
+  .splash-desk {
+    gap: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .splash-desk .foil .annot,
+  .splash-desk .foil .mrz {
+    display: none;
+  }
+  .splash-desk .stamp-overlay {
+    bottom: 0.5rem;
+  }
+}
+@media (max-height: 440px) {
+  .splash-desk .foil,
+  .splash-desk .splash-quote {
+    display: none;
+  }
 }

@@ -16,6 +16,7 @@ import type {
   AppealRequest,
   AppealResponse,
   CommentRequest,
+  FlairRequest,
   PhotoRequest,
   InitResponse,
   OkResponse,
@@ -27,6 +28,8 @@ import type {
 import {
   addStamp,
   dayForCurrentPost,
+  ensureMailroom,
+  setFlairOptIn,
   fileAppeal,
   getAppeals,
   savePhoto,
@@ -203,19 +206,36 @@ api.post('/comment', async (c) => {
     lines.map((l) => `> ${l}`).join('\n>\n') +
     `\n\n${officer.name}: “${said}”\n\n` +
     `🔥 Streak ${profile.streak} · 📮 Stamps ${profile.stamps.length}`;
+  const note =
+    typeof body.note === 'string'
+      ? body.note.trim().replace(/\s+/g, ' ').slice(0, 140)
+      : '';
+  const full = note ? `${note}\n\n${text}` : text;
   try {
-    await reddit.submitComment({ id: postId, text, runAs: 'USER' });
+    const parent = await ensureMailroom(postId);
+    await reddit.submitComment({ id: parent, text: full, runAs: 'USER' });
   } catch (e) {
-    console.error('user comment failed, falling back to app', e);
-    await reddit.submitComment({
-      id: postId,
-      text: `u/${user}'s letter:\n\n${text}`,
-      runAs: 'APP',
+    console.error('letter comment failed', e);
+    return c.json<OkResponse>({
+      ok: false,
+      message: "Couldn't post your letter. Try again in a moment.",
     });
   }
   return c.json<OkResponse>({
     ok: true,
-    message: 'Letter posted to the comments!',
+    message: 'Letter filed in the mailroom thread!',
+  });
+});
+
+api.post('/flair', async (c) => {
+  const body = await c.req.json<FlairRequest>();
+  const user = await currentUser();
+  if (!user)
+    return c.json<OkResponse>({ ok: false, message: 'Log in first.' });
+  await setFlairOptIn(user, body.on === true);
+  return c.json<OkResponse>({
+    ok: true,
+    message: body.on ? 'Flair on. Wear your denials with pride.' : 'Flair removed.',
   });
 });
 
@@ -240,11 +260,10 @@ api.post('/propose', async (c) => {
   try {
     await reddit.submitComment({ id: postId, text: comment, runAs: 'USER' });
   } catch (e) {
-    console.error('user propose failed, falling back to app', e);
-    await reddit.submitComment({
-      id: postId,
-      text: `${comment}\n\n— proposed by u/${user}`,
-      runAs: 'APP',
+    console.error('propose failed', e);
+    return c.json<OkResponse>({
+      ok: false,
+      message: "Couldn't post your proposal. Try again in a moment.",
     });
   }
   return c.json<OkResponse>({

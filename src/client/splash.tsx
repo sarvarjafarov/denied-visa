@@ -30,7 +30,7 @@ export const Splash = () => {
 
   if (!data) {
     return (
-      <div className="desk flex items-center justify-center">
+      <div className="desk splash-desk flex items-center justify-center">
         <p className="font-bold">
           {failed
             ? 'The embassy is closed. Please reload.'
@@ -48,7 +48,7 @@ export const Splash = () => {
   const open = (e: MouseEvent) => requestExpandedMode(e.nativeEvent, 'game');
 
   return (
-    <div className="desk flex flex-col items-center justify-center gap-3 px-4 py-4">
+    <div className="desk splash-desk flex flex-col items-center justify-center gap-3 px-4 py-4">
       <div className="text-center">
         <div className="brand text-[28px] leading-none">
           DENIED<span className="gold">.</span>
@@ -92,7 +92,7 @@ export const Splash = () => {
             <b>{st.plays}</b>
             <span>
               <i className="live-dot" />
-              Applied today
+              Applied
             </span>
           </div>
           <div>
@@ -101,7 +101,7 @@ export const Splash = () => {
           </div>
           <div>
             <b className="text-[#ff8f9c]">{st.robbed}</b>
-            <span>Perfect, denied anyway</span>
+            <span>Perfect &amp; denied</span>
           </div>
         </div>
       ) : null}
@@ -115,7 +115,7 @@ export const Splash = () => {
                 : 'PERFECT INTERVIEW. DENIED ANYWAY.'}
             </p>
           )}
-          <p className="serif text-[15px] font-bold text-center max-w-[380px] leading-snug">
+          <p className="splash-quote serif text-[15px] font-bold text-center max-w-[380px] leading-snug">
             “{r.reason}”
           </p>
           <button className="cta cta-gold w-full max-w-[380px]" onClick={open}>

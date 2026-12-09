@@ -32,6 +32,7 @@ const k = {
   profile: (u: string) => `u:${u}:profile`,
   stamps: (u: string) => `u:${u}:stamps`,
   appeals: (u: string, d: number) => `u:${u}:appeals:${d}`,
+  mailroom: (postId: string) => `p:${postId}:mailroom`,
 };
 
 export const getAppeals = async (
@@ -95,6 +96,7 @@ export const getProfile = async (
       approvedCount: 0,
       stamps: [],
       photo: null,
+      flair: false,
     };
   const [p, stamps] = await Promise.all([
     redis.hGetAll(k.profile(user)),
@@ -110,6 +112,7 @@ export const getProfile = async (
     approvedCount: Number(p?.approvedCount ?? 0),
     stamps,
     photo: p?.photo ?? null,
+    flair: p?.flair === '1',
   };
 };
 
@@ -205,8 +208,64 @@ export const submitOfficial = async (
   });
 
   const newStamp = await addStamp(user, stampKey);
-  await setFlair(user, approvedCount, denied, streak);
+  if (p?.flair === '1') await setFlair(user, approvedCount, denied, streak);
   return { result, newStamp };
+};
+
+/** Flair is opt-in: the player turns it on from the results screen. */
+export const setFlairOptIn = async (user: string, on: boolean) => {
+  await redis.hSet(k.profile(user), { flair: on ? '1' : '0' });
+  const sub = context.subredditName;
+  if (!sub) return;
+  if (on) {
+    const p = await getProfile(user);
+    await setFlair(user, p.approvedCount, p.denied, p.streak);
+  } else {
+    try {
+      await reddit.removeUserFlair(sub, user);
+    } catch (e) {
+      console.error('flair remove failed', e);
+    }
+  }
+};
+
+/**
+ * One stickied app comment per post. Players' letters are posted as replies
+ * to it, so templated results stay in one thread instead of flooding the post.
+ */
+export const MAILROOM_TEXT =
+  '📬 **Window 3 mailroom.** Refusal letters go in the replies to this comment. ' +
+  'Tap "Post my letter" in the game to file yours.\n\n' +
+  '📝 Want to write tomorrow\'s refusal reason? Use "Propose a reason" in the game. ' +
+  'The top-voted proposal is stamped into tomorrow\'s interview.';
+
+export const ensureMailroom = async (
+  postId: `t3_${string}`
+): Promise<`t1_${string}`> => {
+  const key = k.mailroom(postId);
+  for (let i = 0; i < 6; i++) {
+    const existing = await redis.get(key);
+    if (existing?.startsWith('t1_')) return existing as `t1_${string}`;
+    // Only one request creates the mailroom; the others wait for its id.
+    const won = await redis.set(key, 'pending', {
+      nx: true,
+      expiration: new Date(Date.now() + 15_000),
+    });
+    if (won) break;
+    await new Promise((r) => setTimeout(r, 700));
+  }
+  const comment = await reddit.submitComment({
+    id: postId,
+    text: MAILROOM_TEXT,
+    runAs: 'APP',
+  });
+  try {
+    await comment.distinguish(true);
+  } catch (e) {
+    console.error('mailroom sticky failed', e);
+  }
+  await redis.set(key, comment.id);
+  return comment.id;
 };
 
 const setFlair = async (
@@ -246,6 +305,11 @@ export const createDailyPost = async (day: number) => {
     },
   });
   await redis.set(k.post(day), post.id);
+  try {
+    await ensureMailroom(post.id);
+  } catch (e) {
+    console.error('mailroom create failed', e);
+  }
   return { id: post.id, created: true };
 };
 

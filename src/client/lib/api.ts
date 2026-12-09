@@ -32,8 +32,11 @@ export const submitPractice = (day: number, keys: string[], visa: string) =>
     visa,
   });
 
-export const postLetter = (day: number) =>
-  post<OkResponse>('/api/comment', { day });
+export const postLetter = (day: number, note: string) =>
+  post<OkResponse>('/api/comment', { day, note });
+
+export const setFlairOptIn = (on: boolean) =>
+  post<OkResponse>('/api/flair', { on });
 
 export const proposeReason = (text: string) =>
   post<OkResponse>('/api/propose', { text });

@@ -34,6 +34,8 @@ export type PlayerProfile = {
   stamps: string[];
   /** Passport photo from the photo booth (encoded Look), if taken. */
   photo?: string | null;
+  /** Player opted in to showing their record as user flair. */
+  flair?: boolean;
 };
 
 export type CommunityReason = {
@@ -67,7 +69,8 @@ export type SubmitResponse = {
 
 export type PracticeRequest = { day: number; keys: string[]; visa?: string };
 
-export type CommentRequest = { day: number };
+export type CommentRequest = { day: number; note?: string };
+export type FlairRequest = { on: boolean };
 export type ProposeRequest = { text: string };
 export type OkResponse =
   { ok: true; message: string } | { ok: false; message: string };

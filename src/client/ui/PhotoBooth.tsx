@@ -159,7 +159,7 @@ export const PhotoBooth = ({
           )}
         </div>
 
-        <div className="mono text-[11.5px] mt-2 text-[var(--label)]">
+        <div className="mono text-[12px] mt-2 text-[var(--label)]">
           Attempt {Math.max(1, attempt + (verdict ? 0 : 1))} · Photos rejected:{' '}
           {used.length}
         </div>

@@ -8,8 +8,8 @@
 
 - **Install and forget.** Installing posts today's interview right away. After that, a new interview is posted every day at 00:01 UTC. No setup is needed.
 - **Manual post:** the subreddit menu has **"DENIED: post today's interview"** (mods only). It creates at most one post per day.
-- **What the app writes:** today's interview post and user flair such as `🛂 Denied ×7 · 🔥3`. Flair needs the app to have flair permissions in your subreddit; if it can't set flair, the game still works.
-- **Comments:** "Post my letter" and "Propose a reason" post a comment **as the player**, only when they tap it. If that isn't allowed, the comment is posted by the app instead.
+- **What the app writes:** today's interview post and one stickied "Window 3 mailroom" comment on it. User flair such as `🛂 Denied ×7 · 🔥3` is set only for players who turn it on in the game.
+- **Comments:** only when a player taps a button, and always **as that player**. "Post my letter" replies to the stickied mailroom comment (with an optional note from the player), so result letters stay in one thread. "Propose a reason" posts the player's own text as a top-level comment. The app never posts player text under its own account.
 - **Data:** the app stores only game data (scores, streaks, stamps, passport photo choices) per Reddit username, in Devvit Redis. It has no external services or tracking.
 - **Safe for any community:** the comedy is about bureaucracy, never about nationality, religion or real immigration policy. The game is a parody, not legal advice.
 
@@ -62,9 +62,9 @@ The game is a parody, not affiliated with the U.S. government and not legal advi
 
 ## Reddit integration
 
-- **Post my letter:** posts your rejection letter as a comment, so the thread fills up with ridiculous denials.
+- **Post my letter:** posts your refusal letter, with an optional note, as a reply to the stickied mailroom comment, so that thread fills up with ridiculous denials.
 - **Player-written content:** players propose their own rejection reasons as comments. The **top-voted proposal** becomes tomorrow's *"Memo from HQ"*, credited to its author. Reddit's upvotes curate the content.
-- **User flair:** `🛂 Denied ×7 · 🔥3` or `✅ Approved ×1 · 🛂 Denied ×6`.
+- **User flair (opt-in):** tick "Show my record as user flair" on the results screen to wear `🛂 Denied ×7 · 🔥3` or `✅ Approved ×1 · 🛂 Denied ×6`. Untick it to remove the flair.
 - **Today at Window 3:** shows the approval rate, the biggest trap answer of the day (and what % fell for it), and a list of who got through.
 - **Feed card:** the inline post shows today's officer and their mood. After you play, it shows your stamp and reason.
 - **Share sheet** for your result.

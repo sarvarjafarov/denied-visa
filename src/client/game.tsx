@@ -54,6 +54,7 @@ import {
   msUntilNextDay,
   fileAppeal,
   postLetter,
+  setFlairOptIn,
   proposeReason,
   savePhoto,
   submitOfficial,
@@ -280,7 +281,7 @@ const Booth = ({
       className="window-frame flex justify-center items-end pt-2"
       style={{ height: size + 10 }}
     >
-      <div className="absolute top-2 left-3 text-[10px] font-bold tracking-widest text-[#4b5860]">
+      <div className="absolute top-2 left-3 text-[12px] font-bold tracking-widest text-[#4b5860]">
         WINDOW 3
       </div>
       <OfficerFace officer={officer} mood={mood} size={size} />
@@ -304,10 +305,10 @@ const VisaPicker = ({
 }) => (
   <section className="pop-in">
     <div className="flex items-baseline justify-between mb-2">
-      <h2 className="label !text-[11px] !text-[#d6b35a]">
+      <h2 className="label !text-[12px] !text-[#d6b35a]">
         Step 1 · Choose your visa
       </h2>
-      <span className="text-[11px] opacity-70">
+      <span className="text-[12px] opacity-70">
         Each visa has its own questions
       </span>
     </div>
@@ -336,7 +337,7 @@ const VisaPicker = ({
               {v.name}
             </span>
             {v.code === featured && (
-              <span className="block text-[10.5px] mt-0.5 gold font-bold">
+              <span className="block text-[12px] mt-0.5 gold font-bold">
                 ★ Today's pick
               </span>
             )}
@@ -423,7 +424,7 @@ const Notice = ({
             Purpose of this visa · {INTENT_LABEL[c.visa.intent]}
           </div>
           <div className="text-[13px] leading-snug">{c.visa.real}</div>
-          <div className="text-[11.5px] leading-snug text-[var(--label)] mt-0.5">
+          <div className="text-[12px] leading-snug text-[var(--label)] mt-0.5">
             {intentNote(c.visa)}
           </div>
         </div>
@@ -561,7 +562,7 @@ const WaitingRoom = ({ c, onDone }: { c: DailyCase; onDone: () => void }) => {
       </div>
 
       <div className="now-serving text-center py-3">
-        <div className="text-[11px] opacity-80 tracking-[0.2em]">
+        <div className="text-[12px] opacity-80 tracking-[0.2em]">
           NOW SERVING · WINDOW 3
         </div>
         <div
@@ -819,7 +820,7 @@ const Interview = ({
       </Booth>
 
       <div className="-mt-1">
-        <div className="flex justify-between items-center text-[11px] font-bold uppercase tracking-wider mb-1">
+        <div className="flex justify-between items-center text-[12px] font-bold uppercase tracking-wider mb-1">
           <span>Officer suspicion</span>
           <span
             className={
@@ -1047,7 +1048,7 @@ const RefusalLetter = ({
         sub={`Case ${controlNo(c.day)} · ${dateLabelFor(c.day)}`}
       />
       {practice && (
-        <div className="absolute top-3 right-3 text-[10px] font-bold text-[#b3263a] border border-[#b3263a] px-1 rotate-3">
+        <div className="absolute top-3 right-3 text-[12px] font-bold text-[#b3263a] border border-[#b3263a] px-1 rotate-3">
           PRACTICE
         </div>
       )}
@@ -1064,10 +1065,10 @@ const RefusalLetter = ({
         <b>{c.visa.code}</b> ({c.visa.name}) visa has been <b>refused</b> under
         Section <b>{section}</b> of the Immigration and Nationality Act.
       </p>
-      <div className="text-[11px] text-[var(--label)] mt-1 leading-snug">
+      <div className="text-[12px] text-[var(--label)] mt-1 leading-snug">
         {sectionLabel(section, c.visa)}
       </div>
-      <div className="mt-2 text-[11.5px] leading-snug bg-[#f1f4fa] border border-[var(--form-line)] rounded px-2 py-1.5">
+      <div className="mt-2 text-[12px] leading-snug bg-[#f1f4fa] border border-[var(--form-line)] rounded px-2 py-1.5">
         <b>{INTENT_LABEL[c.visa.intent]}.</b> {intentNote(c.visa, true)}
       </div>
 
@@ -1120,11 +1121,11 @@ const RefusalLetter = ({
         <div className="signature">
           {c.officer.name.replace(/^Officer /, '')}
         </div>
-        <div className="text-[11px] text-[var(--label)] border-t border-[var(--form-line)] pt-0.5 mt-0.5 w-[150px]">
+        <div className="text-[12px] text-[var(--label)] border-t border-[var(--form-line)] pt-0.5 mt-0.5 w-[150px]">
           {c.officer.name}, Consular Officer
         </div>
       </div>
-      <p className="text-[10px] leading-tight mt-3 text-[var(--label)]">
+      <p className="text-[12px] leading-tight mt-3 text-[var(--label)]">
         * {FINE_PRINT[(c.day + result.sus) % FINE_PRINT.length]}
       </p>
 
@@ -1202,6 +1203,8 @@ const Result = ({
 }) => {
   const [tab, setTab] = useState<Tab>('letter');
   const [posted, setPosted] = useState(false);
+  const [note, setNote] = useState('');
+  const [flairBusy, setFlairBusy] = useState(false);
   const [proposal, setProposal] = useState('');
   const [proposing, setProposing] = useState(false);
   const [extra, setExtra] = useState<string[]>([]);
@@ -1216,11 +1219,24 @@ const Result = ({
 
   const letter = async () => {
     try {
-      const r = await postLetter(result.day);
+      const r = await postLetter(result.day, note);
       showToast(r.message);
       if (r.ok) setPosted(true);
     } catch {
       showToast('The fax machine jammed. Try again.');
+    }
+  };
+
+  const toggleFlair = async (on: boolean) => {
+    setFlairBusy(true);
+    try {
+      const r = await setFlairOptIn(on);
+      showToast(r.message);
+      if (r.ok) onProfile({ ...profile, flair: on });
+    } catch {
+      showToast('The flair office is closed. Try again.');
+    } finally {
+      setFlairBusy(false);
     }
   };
 
@@ -1438,7 +1454,7 @@ const Result = ({
                     {lastAppeal.reason}
                   </p>
                   {lastAppeal.fresh && (
-                    <p className="text-[11.5px] font-bold mt-1">
+                    <p className="text-[12px] font-bold mt-1">
                       📮 New appeal stamp collected
                     </p>
                   )}
@@ -1484,6 +1500,15 @@ const Result = ({
 
           {stamped && <Survey onShake={onShake} />}
 
+          {official && data.username && !posted && (
+            <input
+              className="w-full rounded-lg border-2 border-[#d6b35a]/60 bg-white px-3 py-2.5 text-[15px] text-[#11161f] placeholder:text-[#5b6577]"
+              maxLength={140}
+              placeholder="Add a note to your letter (optional)"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+            />
+          )}
           <div className="grid grid-cols-2 gap-2.5">
             {official && data.username ? (
               <button
@@ -1491,7 +1516,7 @@ const Result = ({
                 disabled={posted}
                 onClick={() => void letter()}
               >
-                {posted ? 'Posted ✓' : '💬 Post to comments'}
+                {posted ? 'Posted ✓' : '💬 Post my letter'}
               </button>
             ) : (
               <button className="cta cta-gold text-[14px]" onClick={onPractice}>
@@ -1509,6 +1534,17 @@ const Result = ({
             >
               🔁 Practice again (doesn't count, unlocks stamps)
             </button>
+          )}
+          {data.username && (
+            <label className="flex items-center justify-center gap-2 text-[13px]">
+              <input
+                type="checkbox"
+                checked={profile.flair === true}
+                disabled={flairBusy}
+                onChange={(e) => void toggleFlair(e.target.checked)}
+              />
+              Show my record as user flair (e.g. 🛂 Denied ×{Math.max(profile.denied, 1)})
+            </label>
           )}
           {!data.username && (
             <p className="text-sm text-center font-bold">
@@ -1620,7 +1656,7 @@ const Result = ({
               >
                 <div className="text-lg leading-none">{icon}</div>
                 <div className="font-bold text-lg leading-tight">{n}</div>
-                <div className="label !text-[9px]">{label}</div>
+                <div className="label !text-[12px]">{label}</div>
               </div>
             ))}
           </div>
@@ -1675,7 +1711,7 @@ const Result = ({
         </section>
       )}
 
-      <p className="text-center text-[10px] opacity-60">
+      <p className="text-center text-[12px] opacity-60">
         Parody game. Not affiliated with any government. Not legal advice. Real
         visa info: travel.state.gov
       </p>
